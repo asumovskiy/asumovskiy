@@ -1,60 +1,72 @@
-# Python-разработчик · @asumovskiy
+<a href="https://github.com/asumovskiy"><picture><source media="(max-width: 580px)" srcset="preview/header-mobile.webp"><img width="100%" src="preview/header.webp" alt="@asumovskiy · Python и кибербезопасность · Профиль на GitHub"></picture></a>
 
-Пишу сервисы на **Python, FastAPI и PostgreSQL**, настольные приложения на **Qt** и инструменты для обработки данных. В проектах ниже можно проверить, поместятся ли детали на одном листе, когда зависла камера и у кого был доступ к сервису в конкретную минуту.
+Я **Python-разработчик**. Пишу инструменты для SOC, аудита доступа и анализа данных. В серверных проектах использую **FastAPI** и **PostgreSQL**, в настольных приложениях — **Qt**.
 
-## Попробовать в браузере
+<p>
+  <a href="https://asumovskiy.github.io/asumovskiy/"><img src="preview/go-projects.webp" height="36" alt="Все проекты"></a>&nbsp;<a href="https://asumovskiy.github.io/asumovskiy/#demo"><img src="preview/go-demo.webp" height="36" alt="Открыть демо"></a>
+  <a href="https://asumovskiy.github.io/asumovskiy/#windows"><img src="preview/go-windows.webp" height="36" alt="Программы для Windows"></a>&nbsp;<a href="https://github.com/asumovskiy?tab=repositories"><img src="preview/go-code.webp" height="36" alt="Все репозитории"></a>
+</p>
+
+## [Смена](https://github.com/asumovskiy/smena) · хронология инцидента для SOC
+
+От доставки письма до карантина вложения прошло **74 секунды**. В [учебном деле](https://asumovskiy.github.io/smena/) можно сверить время по четырём журналам, найти повторы и проверить, что известно о втором получателе.
+
+[![Смена: журналы почты, Windows, Defender и поддержки на одной шкале. Открыть учебное дело](preview/smena.webp)](https://asumovskiy.github.io/smena/)
+
+«Смена» обрабатывает CSV, TSV, JSONL и XML Windows локально на Python. Временный индекс SQLite связывает каждое событие с исходными записями. Из фактов, вопросов и задач собирается [сводка для следующей смены](https://asumovskiy.github.io/smena/#handover).
+
+**[Открыть демо](https://asumovskiy.github.io/smena/)** · **[Скачать для Windows](https://github.com/asumovskiy/smena/releases/latest)** · [Разбор примера](https://github.com/asumovskiy/smena/blob/main/docs/example.md) · [Код на Python](https://github.com/asumovskiy/smena/tree/main/src/smena)
+
+## Ещё четыре демо
 
 <table>
   <tr>
     <td width="50%" align="center">
-      <a href="https://asumovskiy.github.io/raskroy/"><img src="preview/raskroy.webp" alt="Детали с размерами на одном листе"><br><strong>Раскрой</strong></a><br>Карта резов
+      <a href="https://asumovskiy.github.io/framewatch/#event-2"><img src="preview/framewatch.webp" alt="Сравнение кадров в FrameWatch"><br><strong>FrameWatch</strong></a><br>Проверка видео<br>
+      <a href="https://github.com/asumovskiy/framewatch">Код</a> · <a href="https://asumovskiy.github.io/framewatch/">Демо</a>
     </td>
     <td width="50%" align="center">
-      <a href="https://asumovskiy.github.io/framewatch/"><img src="preview/framewatch.webp" alt="Сравнение кадров до и во время размытия"><br><strong>FrameWatch</strong></a><br>Разбор видео
+      <a href="https://asumovskiy.github.io/raskroy/#example-4"><img src="preview/raskroy.webp" alt="Шесть деталей на одном листе"><br><strong>Раскрой</strong></a><br>Карта резов<br>
+      <a href="https://github.com/asumovskiy/raskroy">Код</a> · <a href="https://asumovskiy.github.io/raskroy/">Демо</a>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <a href="https://asumovskiy.github.io/rampboard/"><img src="preview/rampboard.webp" alt="Расписание складских ворот"><br><strong>Рампа</strong></a><br>Окна для фур
+      <a href="https://asumovskiy.github.io/rampboard/"><img src="preview/rampboard.webp" alt="Расписание складских ворот в проекте «Рампа»"><br><strong>Рампа</strong></a><br>Окна для фур<br>
+      <a href="https://github.com/asumovskiy/rampboard">Код</a> · <a href="https://asumovskiy.github.io/rampboard/">Демо</a>
     </td>
     <td width="50%" align="center">
-      <a href="https://asumovskiy.github.io/pereval/"><img src="preview/pereval.webp" alt="Пеший маршрут на карте рельефа"><br><strong>Перевал</strong></a><br>Треки GPX
+      <a href="https://asumovskiy.github.io/pereval/"><img src="preview/pereval.webp" alt="Маршрут на карте рельефа в проекте «Перевал»"><br><strong>Перевал</strong></a><br>Треки GPX<br>
+      <a href="https://github.com/asumovskiy/pereval">Код</a> · <a href="https://asumovskiy.github.io/pereval/">Демо</a>
     </td>
   </tr>
 </table>
 
-## Проекты на Python
+## Безопасность и данные на Python
 
-### [Раскрой](https://github.com/asumovskiy/raskroy) — оптимизация раскроя листовых материалов
+**[AccessReplay](https://github.com/asumovskiy/accessreplay) · аудит доступа**\
+Действовало ли разрешение на выкладку в 14:32? Сервис восстанавливает права на заданную минуту и [сравнивает две политики](https://github.com/asumovskiy/accessreplay/blob/main/docs/diff.png) на одной истории событий. [Правила принятия решений](https://github.com/asumovskiy/accessreplay/blob/main/src/accessreplay/engine.py) · [Тесты на PostgreSQL](https://github.com/asumovskiy/accessreplay/blob/main/tests/test_postgres.py)
 
-В [примере с витриной](https://asumovskiy.github.io/raskroy/#example-4) быстрый подбор размещает шесть панелей на двух листах. Точный поиск по подмножествам укладывает их на одном. Нажмите «Сравнить варианты», чтобы посмотреть обе карты. Отдельный модуль воспроизводит резы и проверяет размеры, повороты и баланс площадей. Расчётный модуль на Python работает в консоли, локальном приложении и браузере через Pyodide.
+**[LogVeil](https://github.com/asumovskiy/logveil) · подготовка логов к передаче**\
+Заменяет имена пользователей и адреса в тексте, JSON и CSV. Один и тот же логин получает общий псевдоним во всех файлах одной партии, поэтому связь между событиями сохраняется. [Примеры](https://github.com/asumovskiy/logveil/tree/main/src/logveil/samples) · [Правила замены](https://github.com/asumovskiy/logveil/blob/main/src/logveil/core.py)
 
-[Алгоритм и эксперимент на 300 заказах](https://github.com/asumovskiy/raskroy/blob/main/docs/algorithm.md) · [Точный поиск](https://github.com/asumovskiy/raskroy/blob/main/src/raskroy/exact.py) · [Проверка карты](https://github.com/asumovskiy/raskroy/blob/main/src/raskroy/verify.py) · [Скачать для Windows или Python](https://github.com/asumovskiy/raskroy/releases/latest)
+**[VaultTrail](https://github.com/asumovskiy/vaulttrail) · зашифрованные резервные копии**\
+Возвращает один удалённый файл в отдельную папку и проверяет восстановленные данные на диске. [Скачать для Windows](https://github.com/asumovskiy/vaulttrail/releases/latest) · [Как работает восстановление](https://github.com/asumovskiy/vaulttrail/blob/main/docs/recovery.md)
 
-### [FrameWatch](https://github.com/asumovskiy/framewatch) — проверка качества видео
+**[OnceOnly](https://github.com/asumovskiy/onceonly) · повторные запросы к API**\
+Что произойдёт, если сервер успел записать бронь, а клиент не получил ответ? На стенде с FastAPI и SQLite можно отправить 20 запросов с одним ключом и проверить, что бронь осталась одна. [Транзакция](https://github.com/asumovskiy/onceonly/blob/main/src/onceonly/store.py) · [Конкурентные тесты](https://github.com/asumovskiy/onceonly/blob/main/tests/test_store.py)
 
-На десятой секунде [учебной записи](https://asumovskiy.github.io/framewatch/#event-2) машины на развязке замирают. Включите повтор и посмотрите, как меняется график движения. Детектор на Python, PyAV и OpenCV находит четыре вида сбоев. Оператор может проверить каждый фрагмент, а затем передать решения из браузера обратно в Python. Свои записи можно разбирать локально в приложении на PyQt6 или из командной строки.
+<details>
+<summary><strong>Как устроены демо: алгоритмы, тесты и сборки</strong></summary>
 
-[Детектор](https://github.com/asumovskiy/framewatch/blob/main/src/framewatch/detection.py) · [Как устроена проверка](https://github.com/asumovskiy/framewatch/blob/main/docs/review.md) · [Скачать демо или пакет Python](https://github.com/asumovskiy/framewatch/releases/latest)
+- **Смена.** [Часовые пояса и поправки](https://github.com/asumovskiy/smena/blob/main/src/smena/clock.py) · [Импорт 100 000 строк](https://github.com/asumovskiy/smena/blob/main/docs/development.md) · [Формат дела](https://github.com/asumovskiy/smena/blob/main/docs/format.md)
+- **FrameWatch.** На десятой секунде учебной записи замирает движение. [Детектор на Python, PyAV и OpenCV](https://github.com/asumovskiy/framewatch/blob/main/src/framewatch/detection.py) · [Разбор оператором](https://github.com/asumovskiy/framewatch/blob/main/docs/review.md) · [Скачать демо и пакет Python](https://github.com/asumovskiy/framewatch/releases/latest)
+- **Раскрой.** Шесть панелей витрины занимают два листа при быстром подборе и один при точном. [Эксперимент на 300 заказах](https://github.com/asumovskiy/raskroy/blob/main/docs/algorithm.md) · [Проверка карты](https://github.com/asumovskiy/raskroy/blob/main/src/raskroy/verify.py) · [Скачать для Windows или Python](https://github.com/asumovskiy/raskroy/releases/latest)
+- **Рампа.** В браузере расписание работает на PGlite. [Как Go и PostgreSQL исключают пересечения рейсов](https://github.com/asumovskiy/rampboard/blob/main/docs/design.md).
+- **Перевал.** [Подготовка рельефа на Python, NumPy и SciPy](https://github.com/asumovskiy/pereval/blob/main/tools/terrain.py) · [Расчёт дистанции и набора высоты на TypeScript](https://github.com/asumovskiy/pereval/blob/main/docs/algorithm.md)
 
-### [AccessReplay](https://github.com/asumovskiy/accessreplay) — аудит временных прав
+</details>
 
-У сотрудника было 45 минут на выкладку. Действовало ли разрешение в 14:32? Сервис восстанавливает состояние на заданный момент и показывает, какие решения изменились бы при другой политике. В основе — журнал событий PostgreSQL, контрольные точки и фоновый обработчик очереди.
+---
 
-[Правила принятия решений](https://github.com/asumovskiy/accessreplay/blob/main/src/accessreplay/engine.py) · [Тесты на PostgreSQL](https://github.com/asumovskiy/accessreplay/blob/main/tests/test_postgres.py) · [Интерфейс](https://github.com/asumovskiy/accessreplay/blob/main/docs/dashboard.png)
-
-### [VaultTrail](https://github.com/asumovskiy/vaulttrail) — резервные копии с проверкой восстановления
-
-Можно вернуть один файл из старой версии и сохранить текущие изменения. Повторяющиеся блоки занимают место один раз. Перед выдачей восстановленной папки программа заново читает файлы с диска. Один модуль хранения используют консольная версия и приложение на PySide6.
-
-[Скачать для Windows](https://github.com/asumovskiy/vaulttrail/releases/latest) · [Восстановление файлов](https://github.com/asumovskiy/vaulttrail/blob/main/src/vaulttrail/restore.py) · [Проверки между Windows и Linux](https://github.com/asumovskiy/vaulttrail/actions/workflows/tests.yml)
-
-### Ещё два проекта на Python
-
-- **[OnceOnly](https://github.com/asumovskiy/onceonly)** · FastAPI, SQLite. Отправьте 20 запросов с одним ключом и проверьте, что в журнале появилась одна бронь. В [тестах](https://github.com/asumovskiy/onceonly/blob/main/tests/test_store.py) есть конкурирующие процессы и откат при ошибке записи.
-- **[LogVeil](https://github.com/asumovskiy/logveil)** · стандартная библиотека Python, PyQt6. Замените персональные данные в логе, JSON и CSV, сохранив связи между событиями во всех трёх файлах. [Правила обработки](https://github.com/asumovskiy/logveil/blob/main/src/logveil/core.py).
-
-## Проекты на Go и TypeScript
-
-- **[Рампа](https://asumovskiy.github.io/rampboard/)** — расписание складских ворот. Перенесите рейс и подберите свободное окно. Демо выполняет SQL в браузере через PGlite. В [серверной версии](https://github.com/asumovskiy/rampboard) работают Go, PostgreSQL и обновления по SSE.
-- **[Перевал](https://asumovskiy.github.io/pereval/)** — анализ маршрутов GPX. Выделите участок на профиле высоты и сохраните его отдельным треком. [Рельеф](https://github.com/asumovskiy/pereval/blob/main/tools/terrain.py) подготовлен на Python с NumPy, SciPy и Pillow. [Интерфейс](https://github.com/asumovskiy/pereval) — Vue и TypeScript.
+**[@asumovskiy](https://github.com/asumovskiy)** · [Проекты на Python](https://asumovskiy.github.io/asumovskiy/#python) · [Кибербезопасность](https://asumovskiy.github.io/asumovskiy/#security) · [Все репозитории](https://github.com/asumovskiy?tab=repositories)
