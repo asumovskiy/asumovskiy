@@ -38,7 +38,6 @@ class GalleryTests(unittest.TestCase):
         for p in projects:
             with self.subTest(project=p.name):
                 self.assertIn(p.source, self.doc.values("href"))
-                self.assertIn(p.source, self.readme)
                 self.assertIn(f"preview/{p.preview}.webp", self.doc.values("src"))
                 self.assertTrue(p.alt.strip())
                 self.assertIn(p.name, self.html)
@@ -49,7 +48,7 @@ class GalleryTests(unittest.TestCase):
             if p.demo is not None:
                 page = f"{build.PAGES}/{p.repo}/"
                 self.assertIn(page + p.demo, hrefs)
-                self.assertIn(page, self.readme)
+                self.assertIn(f'aria-label="Открыть демо · {p.name}"', self.html)
             if p.windows:
                 tag, name = p.windows
                 self.assertTrue(name.endswith(".zip"))
@@ -79,14 +78,37 @@ class GalleryTests(unittest.TestCase):
         explicit = {a["href"] for a in links if a.get("tabindex") == "0"}
         self.assertEqual(explicit, {a["href"] for a in links})
 
+    def test_profile_links_point_to_listed_projects(self):
+        links = re.findall(r"\]\((https://[^)]+)\)", self.readme)
+        links.extend(Document(self.readme).values("href"))
+        gallery = f"{build.PAGES}/{build.ACCOUNT}/"
+        self.assertIn(gallery, links)
+        sources = {p.source for p in build.PROJECTS}
+        demos = {f"{build.PAGES}/{p.repo}/" for p in build.PROJECTS if p.demo is not None}
+        selected = set(links) & sources
+        self.assertTrue(selected)
+        self.assertLess(len(selected), len(sources))
+        for url in links:
+            with self.subTest(url=url):
+                page, _, fragment = url.partition("#")
+                if page == gallery:
+                    self.assertIn(fragment, {"", *build.CATEGORIES})
+                elif page.startswith(build.PAGES):
+                    self.assertIn(page, demos)
+                else:
+                    self.assertTrue(
+                        any(page == repo or page.startswith(repo + "/") for repo in selected)
+                    )
+
     def test_readme_images_and_filters(self):
         assets = re.findall(r"preview/[a-z-]+\.webp", self.readme)
-        self.assertIn("preview/header-mobile.webp", assets)
+        self.assertIn("preview/smena-detail.webp", assets)
+        self.assertIn("preview/smena.webp", assets)
         for name in assets:
             data = (build.ROOT / name).read_bytes()
             self.assertEqual(data[8:12], b"WEBP", name)
         hashes = re.findall(re.escape(f"{build.PAGES}/{build.ACCOUNT}/#") + "([a-z]+)", self.readme)
-        self.assertTrue(set(hashes) <= set(build.CATEGORIES))
+        self.assertEqual(set(hashes), {"demo", "windows"})
 
     def test_published_files_are_local_and_complete(self):
         with TemporaryDirectory() as tmp, patch.object(build, "DEST", Path(tmp) / "page"):

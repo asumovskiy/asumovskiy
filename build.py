@@ -54,105 +54,106 @@ PROJECTS = (
     Project(
         "Смена",
         "smena",
-        "Python · SQLite · WebAssembly",
+        "Python · SQLite · Pyodide",
         "Хронология инцидента для SOC",
-        "Часы службы поддержки спешат на 42 секунды. Сверьте четыре журнала, измерьте время "
-        "от доставки письма до карантина и передайте дело следующей смене.",
-        "Шкала событий почты, Windows, Defender и поддержки",
-        ("Открыть сводку", "#handover"),
+        "В учебном деле почтовый сервер записал время по Москве, Windows использовала UTC, а часы службы поддержки спешили на 42 секунды. "
+        "«Смена» приводит записи из четырёх журналов к одному времени и сохраняет номера строк. "
+        "К событиям можно добавить заметки для следующей смены.",
+        "В карточке карантина видны две исходные строки Defender и интервал от доставки письма",
+        ("Сводка по делу", "#handover"),
         security=True,
         demo="",
-        windows=("v0.1.0", "Smena-0.1.0-windows-x64.zip"),
+        windows=("v0.1.1", "Smena-0.1.1-windows-x64.zip"),
     ),
     Project(
         "AccessReplay",
         "accessreplay",
         "Python · FastAPI · PostgreSQL",
         "Аудит временных прав",
-        "Сервис восстанавливает доступ на конкретную минуту и показывает, как изменились бы "
-        "решения при другой политике.",
-        "Журнал проверок доступа и сводка решений",
-        ("Устройство сервиса", "docs/design.md"),
-        security=True,
-    ),
-    Project(
-        "FrameWatch",
-        "framewatch",
-        "Python · PyAV · OpenCV",
-        "Проверка качества видео",
-        "Найдите момент, когда машины на развязке замирают. Сравните соседние кадры и отметьте "
-        "сбои, которые подтвердились при просмотре.",
-        "Развязка до и после потери резкости",
-        ("Как работает детектор", "docs/review.md"),
-        demo="#event-2",
-        release=True,
-    ),
-    Project(
-        "LogVeil",
-        "logveil",
-        "Python · PyQt6",
-        "Подготовка логов к передаче",
-        "Одинаковые имена и адреса получают общие псевдонимы в логах, JSON и CSV. Связи между "
-        "записями сохраняются во всех файлах.",
-        "Оригинал журнала и результат замены значений",
-        ("Примеры файлов", "src/logveil/samples"),
+        "Восстанавливает доступ на момент проверки. Новые правила можно применить к старому "
+        "журналу и увидеть, какие решения изменились бы.",
+        "Последние заявки, проверки за сутки и правила доступа",
+        ("Правила доступа", "src/accessreplay/engine.py"),
         security=True,
     ),
     Project(
         "Раскрой",
         "raskroy",
         "Python · Pyodide",
-        "Раскладка деталей на листе",
-        "Быстрый расчёт размещает шесть панелей витрины на двух листах. Сравните его с точным "
-        "поиском, который укладывает заказ на одном.",
-        "Карта резов с размерами шести панелей",
-        ("Алгоритм и замеры", "docs/algorithm.md"),
+        "Карта раскроя фанеры",
+        "Для шести деталей витрины быстрый алгоритм берёт два листа, точный обходится одним. "
+        "Отдельная проверка воспроизводит каждый рез по порядку.",
+        "Шесть деталей витрины на одном листе с размерами и отметками поворота",
+        ("Сравнение алгоритмов", "docs/algorithm.md"),
         demo="#example-4",
-        windows=("v0.1.0", "Raskroy-0.1.0-windows-x64.zip"),
+        windows=("v0.1.1", "Raskroy-0.1.1-windows-x64.zip"),
     ),
     Project(
-        "VaultTrail",
-        "vaulttrail",
-        "Python · SQLite · PySide6",
-        "Зашифрованные резервные копии",
-        "Верните один файл из предыдущей версии в отдельную папку. Программа прочитает его с "
-        "диска и проверит контрольную сумму.",
-        "Архив метеостанций с четырьмя версиями каталога",
-        ("Восстановление", "docs/recovery.md"),
-        security=True,
-        windows=("v0.1.0", "VaultTrail-0.1.0-x64-portable.zip"),
-    ),
-    Project(
-        "OnceOnly",
-        "onceonly",
-        "Python · FastAPI · SQLite",
-        "Повторные запросы к API",
-        "Клиент повторил запрос после тайм-аута. На стенде можно проверить, почему 20 запросов "
-        "с одним ключом создают только одну бронь.",
-        "Двадцать запросов, один ключ, одна бронь",
-        ("Транзакция", "src/onceonly/store.py"),
-    ),
-    Project(
-        "Перевал",
-        "pereval",
-        "TypeScript · Vue · Python",
-        "Анализ маршрутов GPX",
-        "Выделите на профиле высоты спуск от гребня до ручья. Карта покажет участок маршрута, "
-        "который можно сохранить отдельным треком.",
-        "Горный маршрут и ориентиры на карте рельефа",
-        ("Подготовка рельефа", "tools/terrain.py"),
+        "FrameWatch",
+        "framewatch",
+        "Python · PyAV · OpenCV",
+        "Проверка видеозаписей",
+        "Отмечает зависания, размытие и перепады яркости. В плеере можно сравнить кадры до сбоя "
+        "и во время него, а затем сохранить свои отметки.",
+        "Сравнение кадров развязки до и во время размытия",
+        ("Детектор", "src/framewatch/detection.py"),
         demo="",
+        release=True,
     ),
     Project(
         "Рампа",
         "rampboard",
         "Go · PostgreSQL · TypeScript",
         "Расписание складских ворот",
-        "Перенесите рейс и найдите свободное окно с нужным оборудованием. Демо выполняет SQL "
-        "в браузере с помощью PGlite.",
-        "Занятые и свободные окна на шести воротах",
+        "PostgreSQL не даст занять одни ворота или одну машину дважды в одно время. Демо "
+        "запускает те же SQL-запросы в браузере через PGlite.",
+        "Смена диспетчера с рейсами у шести ворот",
         ("Бронирование", "docs/design.md"),
         demo="",
+    ),
+    Project(
+        "Перевал",
+        "pereval",
+        "TypeScript · Vue · Python",
+        "Редактор треков GPX",
+        "Выделенный на профиле высоты участок можно сохранить отдельным треком. Время и "
+        "координаты обрабатываются в браузере.",
+        "Маршрут и ориентиры на карте рельефа Приэльбрусья",
+        ("Расчёт дистанции", "docs/algorithm.md"),
+        demo="",
+    ),
+    Project(
+        "LogVeil",
+        "logveil",
+        "Python · PyQt6",
+        "Псевдонимы в журналах",
+        "Один логин получает общий псевдоним в текстовом логе, JSON, JSONL и CSV. В копиях "
+        "можно проследить цепочку событий по этому псевдониму.",
+        "Лог шлюза до и после замены имён и адресов",
+        ("Правила замены", "src/logveil/core.py"),
+        security=True,
+    ),
+    Project(
+        "OnceOnly",
+        "onceonly",
+        "Python · FastAPI · SQLite",
+        "Стенд для повторных HTTP-запросов",
+        "На графике каждый столбик открывает ответ сервера. У повторного запроса есть ссылка на "
+        "первое решение с тем же ключом.",
+        "Время решения по двадцати запросам с одним ключом и журнал SQLite",
+        ("Транзакция", "src/onceonly/store.py"),
+    ),
+    Project(
+        "VaultTrail",
+        "vaulttrail",
+        "Python · SQLite · PySide6",
+        "Зашифрованные резервные копии",
+        "Хранит версии папки в одном файле. При восстановлении читает файлы с диска повторно "
+        "и сверяет контрольные суммы до появления папки по выбранному пути.",
+        "Четыре снимка каталога метеостанций и статистика занятых блоков",
+        ("Восстановление", "docs/recovery.md"),
+        security=True,
+        windows=("v0.1.1", "VaultTrail-0.1.1-x64-portable.zip"),
     ),
 )
 
@@ -160,7 +161,7 @@ CATEGORIES = {
     "all": "Все",
     "python": "Python",
     "demo": "Демо",
-    "security": "Кибербезопасность",
+    "security": "Безопасность",
     "windows": "Windows",
 }
 
@@ -169,64 +170,46 @@ def icon(name: str) -> str:
     return f'<svg aria-hidden="true"><use href="#{name}"/></svg>'
 
 
-def action(kind: str, url: str, label: str, description: str, style: str = "") -> str:
+def link(url: str, label: str, name: str, kind: str = "") -> str:
     return (
-        f'<a class="action {style}" tabindex="0" href="{escape(url)}" aria-label="{escape(description)}">'
-        f"{icon(kind)}{escape(label)}</a>"
+        f'<a class="{kind}" href="{escape(url)}" tabindex="0" '
+        f'aria-label="{escape(label)} · {escape(name)}">{escape(label)}</a>'
     )
 
 
-def card(p: Project, featured: bool) -> str:
-    actions = []
+def project_html(p: Project, featured: bool) -> str:
     demo = f"{PAGES}/{p.repo}/{p.demo or ''}"
-    click = p.source
-    target = f"{p.name} на GitHub"
+    actions = []
     if p.demo is not None:
-        target = f"Открыть демо: {p.name}"
-        click = demo
-        actions.append(action("play", demo, "Открыть демо", target, "primary"))
+        actions.append(link(demo, "Открыть демо", p.name, "demo"))
+    actions.append(link(p.source, "Код", p.name, "source"))
+    more, path = p.detail
+    detail = f"{PAGES}/{p.repo}/{path}" if path.startswith("#") else f"{p.source}/blob/main/{path}"
+    actions.append(link(detail, more, p.name))
+    download = ""
     if p.windows:
         tag, filename = p.windows
-        actions.append(
-            action(
-                "download",
-                f"{p.source}/releases/download/{tag}/{filename}",
-                "Windows · ZIP",
-                f"Windows · ZIP: скачать {p.name} для x64",
-                "package",
-            )
-        )
+        zip_url = f"{p.source}/releases/download/{tag}/{filename}"
+        archive = link(zip_url, "Windows x64 · ZIP", p.name, "package")
+        release = link(f"{p.source}/releases/tag/{tag}", tag, p.name)
+        download = f'<div class="downloads">{icon("download")}{archive}{release}</div>'
     elif p.release:
-        actions.append(
-            action("download", f"{p.source}/releases/latest", "Скачать", f"Скачать {p.name}")
-        )
-    code = "Код" if actions else "Код на GitHub"
-    actions.append(action("code", p.source, code, f"{code}: {p.name}", "source"))
-    more, path = p.detail
-    if path.startswith("#"):
-        detail = f"{PAGES}/{p.repo}/{path}"
-    else:
-        view = "blob" if "." in path else "tree"
-        detail = f"{p.source}/{view}/main/{path}"
-    docs = f'<a tabindex="0" href="{escape(detail)}">{escape(more)}{icon("arrow")}</a>'
-    if p.windows:
-        docs += (
-            f'<a tabindex="0" href="{p.source}/releases/tag/{p.windows[0]}">'
-            f"Выпуск {p.windows[0]}{icon('arrow')}</a>"
-        )
+        actions.append(link(f"{p.source}/releases/latest", "Скачать", p.name))
     loading = 'fetchpriority="high"' if featured else 'loading="lazy"'
+    target = demo if p.demo is not None else p.source
+    purpose = "Демо" if p.demo is not None else "GitHub"
     return f"""
     <article class="project{" featured" if featured else ""}" data-tags="{" ".join(p.categories)}">
-      <a class="screen" href="{click}" aria-label="{escape(target)}">
+      <a class="screen" href="{target}" tabindex="0" aria-label="{purpose} · {escape(p.name)}">
         <img src="preview/{p.preview}.webp" alt="{escape(p.alt)}" {loading} width="640" height="400">
       </a>
       <div class="content">
         <div class="stack">{escape(p.stack)}</div>
-        <h2><a href="{p.source}">{escape(p.name)}</a></h2>
-        <h3>{escape(p.task)}</h3>
-        <p>{escape(p.description)}</p>
+        <h2>{escape(p.name)}</h2>
+        <p class="task">{escape(p.task)}</p>
+        <p class="description">{escape(p.description)}</p>
         <div class="actions">{"".join(actions)}</div>
-        <div class="docs">{docs}</div>
+        {download}
       </div>
     </article>"""
 
@@ -238,7 +221,7 @@ def render() -> str:
         tabs.append(f'<a tabindex="0" href="#{tag}">{label}<span>{total}</span></a>')
     return Template((SITE / "index.html").read_text("utf8")).substitute(
         filters="\n".join(tabs),
-        cards="\n".join(card(p, i == 0) for i, p in enumerate(PROJECTS)),
+        cards="\n".join(project_html(p, i == 0) for i, p in enumerate(PROJECTS)),
         github=GITHUB,
         account=ACCOUNT,
         url=f"{PAGES}/{ACCOUNT}/",
@@ -246,7 +229,6 @@ def render() -> str:
 
 
 def build() -> None:
-    readme = (ROOT / "README.md").read_text("utf8")
     if len({p.repo for p in PROJECTS}) != len(PROJECTS):
         raise ValueError("Повторяется репозиторий")
     files = (
@@ -257,10 +239,7 @@ def build() -> None:
         SITE / "fonts" / "golos-text-cyrillic-wght-normal.woff2",
         SITE / "fonts" / "golos-text-latin-wght-normal.woff2",
     )
-    previews = {"waves", "header", *(p.preview for p in PROJECTS)}
-    for p in PROJECTS:
-        if p.source not in readme:
-            raise ValueError(f"В README нет ссылки на {p.repo}")
+    previews = {"header", *(p.preview for p in PROJECTS)}
     html = render()
     if DEST.exists():
         shutil.rmtree(DEST)

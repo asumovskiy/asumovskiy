@@ -17,6 +17,7 @@ function applyFilter() {
     card.hidden = !card.dataset.tags.split(' ').includes(tag);
     if (!card.hidden) visible++;
   }
+  document.querySelector('.grid').dataset.count = String(visible);
   document.querySelector('#notice').hidden = tag !== 'windows';
   document.querySelector('#result').textContent = `Показано проектов: ${visible} из ${projects.length}`;
   document.title = tag === 'all' ? heading : `${current.firstChild.data} · ${heading}`;
@@ -24,6 +25,7 @@ function applyFilter() {
 
 function setTheme(light) {
   document.documentElement.dataset.theme = light ? 'light' : 'dark';
+  document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--page').trim();
   const label = light ? 'Включить тёмную тему' : 'Включить светлую тему';
   theme.title = label;
   theme.setAttribute('aria-label', label);
